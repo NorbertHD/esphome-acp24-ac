@@ -37,7 +37,7 @@ const uint16_t ACP24_HEADER_SPACE_RCV = 880;
 
 climate::ClimateTraits Acp24Climate::traits() {
   auto traits = climate_ir::ClimateIR::traits();
-  traits.set_supports_action(false);
+  traits.add_feature_flags(climate::CLIMATE_SUPPORTS_ACTION);
   traits.set_visual_min_temperature(ACP24_TEMP_MIN);
   traits.set_visual_max_temperature(ACP24_TEMP_MAX);
   traits.set_visual_temperature_step(1.0f);

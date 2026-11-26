@@ -221,7 +221,7 @@ bool Acp24Climate::on_receive(remote_base::RemoteReceiveData data) {
   this->preset = (state_frame[0] & ACP24_NIGHTMODE) ? climate::CLIMATE_PRESET_SLEEP : climate::CLIMATE_PRESET_NONE;
 
   char hex[9*3+1];
-  ESP_LOGD(TAG, "Receiving: %s", format_hex_pretty_to(hex, state_frame, 9).c_str());
+  ESP_LOGD(TAG, "Receiving: %s", format_hex_pretty_to(hex, state_frame, 9));
   ESP_LOGD(TAG, "Remote Time: %d%d:%d%d", (state_frame[1] >> 4) & 0x0f, state_frame[1] & 0x0f, (state_frame[2] >> 3) & 0x0f, ((state_frame[2] << 1) & 0x0e) + ((state_frame[3] >> 7) & 0x01));
   ESP_LOGD(TAG, "Timer 1: %s", (state_frame[3] & 0x20) ? "On": "Off");
   ESP_LOGD(TAG, "Timer 1 Start Time: %d%d:%s", (state_frame[3] >> 2) & 0x03, ((state_frame[3] << 2) & 0x0c) + ((state_frame[4] >> 6) & 0x03), (state_frame[3] & 0x10) ? "30": "00");
